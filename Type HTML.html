@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Từ Điển HTML Input Types Tiếng Việt</title>
+
+    <style>
+        /* =====================================================
+       BODY
+    ===================================================== */
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 20px;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        code {
+            background: #eee;
+            color: crimson;
+            padding: 3px 6px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .demo {
+            background: white;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>📘 TỪ ĐIỂN HTML INPUT TYPES TIẾNG VIỆT</h1>
+
+    <!-- =====================================================
+     TEXT
+===================================================== -->
+
+    <h2>1. input type="text"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>text</code></td>
+            <td>Ô nhập văn bản thông thường</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="text" placeholder="Nhập tên của bạn">
+
+    </div>
+
+    <!-- =====================================================
+     PASSWORD
+===================================================== -->
+
+    <h2>2. input type="password"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>password</code></td>
+            <td>Ô nhập mật khẩu (ẩn ký tự)</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="password" placeholder="Nhập mật khẩu">
+
+    </div>
+
+    <!-- =====================================================
+     EMAIL
+===================================================== -->
+
+    <h2>3. input type="email"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>email</code></td>
+            <td>Ô nhập email có kiểm tra định dạng</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="email" placeholder="example@gmail.com">
+
+    </div>
+
+    <!-- =====================================================
+     NUMBER
+===================================================== -->
+
+    <h2>4. input type="number"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>number</code></td>
+            <td>Ô nhập số</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="number" min="0" max="100">
+
+    </div>
+
+    <!-- =====================================================
+     TEL
+===================================================== -->
+
+    <h2>5. input type="tel"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>tel</code></td>
+            <td>Ô nhập số điện thoại</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="tel" placeholder="0901234567">
+
+    </div>
+
+    <!-- =====================================================
+     URL
+===================================================== -->
+
+    <h2>6. input type="url"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>url</code></td>
+            <td>Ô nhập đường link website</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="url" placeholder="https://example.com">
+
+    </div>
+
+    <!-- =====================================================
+     SEARCH
+===================================================== -->
+
+    <h2>7. input type="search"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>search</code></td>
+            <td>Ô tìm kiếm</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="search" placeholder="Tìm kiếm...">
+
+    </div>
+
+    <!-- =====================================================
+     CHECKBOX
+===================================================== -->
+
+    <h2>8. input type="checkbox"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>checkbox</code></td>
+            <td>Ô chọn nhiều đáp án</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <label>
+            <input type="checkbox">
+            HTML
+        </label>
+
+        <br>
+
+        <label>
+            <input type="checkbox">
+            CSS
+        </label>
+
+        <br>
+
+        <label>
+            <input type="checkbox">
+            JavaScript
+        </label>
+
+    </div>
+
+    <!-- =====================================================
+     RADIO
+===================================================== -->
+
+    <h2>9. input type="radio"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>radio</code></td>
+            <td>Chọn duy nhất một đáp án</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <label>
+            <input type="radio" name="gender">
+            Nam
+        </label>
+
+        <br>
+
+        <label>
+            <input type="radio" name="gender">
+            Nữ
+        </label>
+
+    </div>
+
+    <!-- =====================================================
+     RANGE
+===================================================== -->
+
+    <h2>10. input type="range"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>range</code></td>
+            <td>Thanh kéo chọn giá trị</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="range" min="0" max="100">
+
+    </div>
+
+    <!-- =====================================================
+     COLOR
+===================================================== -->
+
+    <h2>11. input type="color"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>color</code></td>
+            <td>Chọn màu sắc</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="color">
+
+    </div>
+
+    <!-- =====================================================
+     DATE
+===================================================== -->
+
+    <h2>12. input type="date"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>date</code></td>
+            <td>Chọn ngày tháng năm</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="date">
+
+    </div>
+
+    <!-- =====================================================
+     TIME
+===================================================== -->
+
+    <h2>13. input type="time"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>time</code></td>
+            <td>Chọn giờ phút</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="time">
+
+    </div>
+
+    <!-- =====================================================
+     MONTH
+===================================================== -->
+
+    <h2>14. input type="month"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>month</code></td>
+            <td>Chọn tháng và năm</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="month">
+
+    </div>
+
+    <!-- =====================================================
+     WEEK
+===================================================== -->
+
+    <h2>15. input type="week"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>week</code></td>
+            <td>Chọn tuần trong năm</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="week">
+
+    </div>
+
+    <!-- =====================================================
+     DATETIME LOCAL
+===================================================== -->
+
+    <h2>16. input type="datetime-local"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>datetime-local</code></td>
+            <td>Chọn ngày giờ đầy đủ</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="datetime-local">
+
+    </div>
+
+    <!-- =====================================================
+     FILE
+===================================================== -->
+
+    <h2>17. input type="file"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>file</code></td>
+            <td>Tải file từ máy tính</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="file">
+
+    </div>
+
+    <!-- =====================================================
+     BUTTON
+===================================================== -->
+
+    <h2>18. input type="button"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>button</code></td>
+            <td>Nút bấm thông thường</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="button" value="Bấm vào đây">
+
+    </div>
+
+    <!-- =====================================================
+     SUBMIT
+===================================================== -->
+
+    <h2>19. input type="submit"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>submit</code></td>
+            <td>Nút gửi form</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="submit" value="Gửi dữ liệu">
+
+    </div>
+
+    <!-- =====================================================
+     RESET
+===================================================== -->
+
+    <h2>20. input type="reset"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>reset</code></td>
+            <td>Xóa dữ liệu trong form</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="reset">
+
+    </div>
+
+    <!-- =====================================================
+     IMAGE
+===================================================== -->
+
+    <h2>21. input type="image"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>image</code></td>
+            <td>Nút submit bằng hình ảnh</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <input type="image" src="https://via.placeholder.com/100x50" alt="submit">
+
+    </div>
+
+    <!-- =====================================================
+     HIDDEN
+===================================================== -->
+
+    <h2>22. input type="hidden"</h2>
+
+    <table>
+        <tr>
+            <th>Loại</th>
+            <th>Ý nghĩa</th>
+        </tr>
+
+        <tr>
+            <td><code>hidden</code></td>
+            <td>Ẩn dữ liệu không hiển thị cho người dùng</td>
+        </tr>
+    </table>
+
+    <div class="demo">
+
+        <p>
+            Input hidden sẽ không hiển thị trên giao diện
+        </p>
+
+        <input type="hidden" value="12345">
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bootstrap 5 Tutorial Tiếng Việt</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background-color: #f4f7fb;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            color: white;
+            padding: 80px 20px;
+        }
+
+        .section-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .code-box {
+            background: #212529;
+            color: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            overflow-x: auto;
+        }
+
+        .code-box code {
+            color: #ffc107;
+        }
+
+        .preview-box {
+            border: 2px dashed #dee2e6;
+            border-radius: 12px;
+            padding: 20px;
+            background: white;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 20px;
+        }
+
+        .nav-link {
+            color: #495057;
+        }
+
+        .nav-link:hover {
+            color: #0d6efd;
+        }
+
+        .demo-block {
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <section class="hero text-center">
+        <div class="container">
+
+            <h1 class="display-3 fw-bold mb-3">
+                Bootstrap 5 Tutorial
+            </h1>
+
+            <p class="lead mb-4">
+                Học Bootstrap 5 bằng tiếng Việt với ví dụ trực quan và xem kết quả ngay lập tức
+            </p>
+
+            <a href="#batdau" class="btn btn-light btn-lg px-4">
+                Bắt đầu học
+            </a>
+
+        </div>
+    </section>
+
+    <!-- MAIN -->
+    <div class="container py-5" id="batdau">
+
+        <div class="row">
+
+            <!-- SIDEBAR -->
+            <div class="col-lg-3 mb-4">
+
+                <div class="card sidebar shadow-sm border-0 rounded-4">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold mb-3">
+                            Nội dung
+                        </h5>
+
+                        <div class="nav flex-column nav-pills gap-2">
+
+                            <a class="nav-link" href="#container">
+                                1. Container
+                            </a>
+
+                            <a class="nav-link" href="#grid">
+                                2. Grid System
+                            </a>
+
+                            <a class="nav-link" href="#button">
+                                3. Buttons
+                            </a>
+
+                            <a class="nav-link" href="#card">
+                                4. Card
+                            </a>
+
+                            <a class="nav-link" href="#form">
+                                5. Form
+                            </a>
+
+                            <a class="nav-link" href="#alert">
+                                6. Alert
+                            </a>
+
+                            <a class="nav-link" href="#table">
+                                7. Table
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CONTENT -->
+            <div class="col-lg-9">
+
+                <!-- CONTAINER -->
+                <section id="container" class="mb-5">
+
+                    <div class="card section-card">
+
+                        <div class="card-header bg-primary text-white py-3">
+                            <h3 class="mb-0">
+                                <i class="bi bi-box"></i>
+                                1. Container
+                            </h3>
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <p>
+                                <code>.container</code> dùng để tạo vùng chứa nội dung nằm giữa màn hình.
+                            </p>
+
+                            <div class="row g-4">
+
+                                <!-- CODE -->
+                                <div class="col-md-6">
+
+                                    <h5 class="fw-bold mb-3">
+                                        Code
+                                    </h5>
+
+                                    <div class="code-box">
+                                        <code>&lt;div class="container"&gt;
+    Nội dung website
+&lt;/div&gt;</code>
+                                    </div>
+
+                                </div>
+
+                                <!-- PREVIEW -->
+                                <div class="col-md-6">
+
+                                    <h5 class="fw-bold mb-3">
+                                        Kết quả hiển thị
+                                    </h5>
+
+                                    <div class="preview-box">
+
+                                        <div class="container bg-primary text-white p-3 rounded">
+                                            Nội dung website
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- GRID -->
+                <section id="grid" class="mb-5">
+
+                    <div class="card section-card">
+
+                        <div class="card-header bg-success text-white py-3">
+                            <h3 class="mb-0">
+                                <i class="bi bi-grid-3x3-gap"></i>
+                                2. Grid System
+                            </h3>
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <p>
+                                Bootstrap chia màn hình thành <strong>12 cột</strong>.
+                            </p>
+
+                            <div class="row g-4">
+
+                                <div class="col-md-6">
+
+                                    <h5 class="fw-bold mb-3">
+                                        Code
+                                    </h5>
+
+                                    <div class="code-box">
+                                        <code>&lt;div class="row"&gt;
+
+    &lt;div class="col-6"&gt;
+        Cột 1
+    &lt;/div&gt;
+
+    &lt;div class="col-6"&gt;
+        Cột 2
+    &lt;/div&gt;
+
+&lt;/div&gt;</code>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <h5 class="fw-bold mb-3">
+                                        Kết quả hiển thị
+                                    </h5>
+
+                                    <div class="preview-box">
+
+                                        <div class="row text-center">
+
+                                            <div class="col-6 bg-primary text-white p-3">
+                                                Cột 1
+                                            </div>
+
+                                            <div class="col-6 bg-danger text-white p-3">
+                                                Cột 2
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- BUTTON -->
+                <section id="button" class="mb-5">
+
+                    <div class="card section-card">
+
+                        <div class="card-header bg-warning py-3">
+                            <h3 class="mb-0">
+                                <i class="bi bi-hand-index-thumb"></i>
+                                3. Buttons
+                            </h3>
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <p>
+                                Bootstrap có sẵn rất nhiều button đẹp.
+                            </p>
+
+                            <div class="row g-4">
+
+                                <div class="col-md-6">
+
+                                    <h5 class="fw-bold mb-3">
+                                        Code
+                                    </h5>
+
+                                    <div class="code-box">
+                                        <code>&lt;button class="btn btn-primary"&gt;
+    Primary
+&lt;/button&gt;</code>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <h5 class="fw-bold mb-3">
+                                        Kết quả hiển thị
+                                    </h5>
+
+                                    <div class="preview-box d-flex gap-2 flex-wrap">
+
+                                        <button class="btn btn-primary">
+                                            Primary
+                                        </button>
+
+                                        <button class="btn btn-success">
+                                            Success
+                                        </button>
+
+                                        <button class="btn btn-danger">
+                                            Danger
+                                        </button>
+
+                                        <button class="btn btn-dark">
+                                            Dark
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- CARD -->
+                <section id="card" class="mb-5">
+
+                    <div class="card section-card">
+
+                        <div class="card-header bg-info text-dark py-3">
+                            <h3 class="mb-0">
+                                <i class="bi bi-card-text"></i>
+                                4. Card
+                            </h3>
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <div class="row g-4">
+
+                                <div class="col-md-6">
+
+                                    <h5 class="fw-bold mb-3">
+                                        Code
+                                    </h5>
+
+                                    <div class="code-box">
+                                        <code>&lt;div class="card"&gt;
+
+    &lt;div class="card-body"&gt;
+        Nội dung card
+    &lt;/div&gt;
+
+&lt;/div&gt;</code>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <h5 class="fw-bold mb-3">
+                                        Kết quả hiển thị
+                                    </h5>
+
+                                    <div class="preview-box">
+
+                                        <div class="card shadow-sm">
+
+                                            <div class="card-body">
+
+                                                <h5 class="card-title">
+                                                    Bootstrap Card
+                                                </h5>
+
+                                                <p class="card-text">
+                                                    Đây là nội dung card Bootstrap.
+                                                </p>
+
+                                                <button class="btn btn-primary">
+                                                    Xem thêm
+                                                </button>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- FORM -->
+                <section id="form" class="mb-5">
+
+                    <div class="card section-card">
+
+                        <div class="card-header bg-secondary text-white py-3">
+                            <h3 class="mb-0">
+                                <i class="bi bi-ui-checks"></i>
+                                5. Form
+                            </h3>
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <div class="row g-4">
+
+                                <div class="col-md-6">
+
+                                    <h5 class="fw-bold mb-3">
+                                        Code
+                                    </h5>
+
+                                    <div class="code-box">
+                                        <code>&lt;input type="text"
+class="form-control"&gt;</code>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <h5 class="fw-bold mb-3">
+                                        Kết quả hiển thị
+                                    </h5>
+
+                                    <div class="preview-box">
+
+                                        <div class="mb-3">
+
+                                            <label class="form-label">
+                                                Họ tên
+                                            </label>
+
+                                            <input type="text" class="form-control" placeholder="Nhập họ tên">
+
+                                        </div>
+
+                                        <button class="btn btn-success">
+                                            Gửi
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ALERT -->
+                <section id="alert" class="mb-5">
+
+                    <div class="card section-card">
+
+                        <div class="card-header bg-danger text-white py-3">
+                            <h3 class="mb-0">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                6. Alert
+                            </h3>
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <div class="row g-4">
+
+                                <div class="col-md-6">
+
+                                    <h5 class="fw-bold mb-3">
+                                        Code
+                                    </h5>
+
+                                    <div class="code-box">
+                                        <code>&lt;div class="alert alert-success"&gt;
+    Thành công
+&lt;/div&gt;</code>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <h5 class="fw-bold mb-3">
+                                        Kết quả hiển thị
+                                    </h5>
+
+                                    <div class="preview-box">
+
+                                        <div class="alert alert-success">
+                                            Thành công!
+                                        </div>
+
+                                        <div class="alert alert-warning">
+                                            Cảnh báo!
+                                        </div>
+
+                                        <div class="alert alert-danger">
+                                            Có lỗi xảy ra!
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- TABLE -->
+                <section id="table" class="mb-5">
+
+                    <div class="card section-card">
+
+                        <div class="card-header bg-dark text-white py-3">
+                            <h3 class="mb-0">
+                                <i class="bi bi-table"></i>
+                                7. Table
+                            </h3>
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <div class="row g-4">
+
+                                <div class="col-md-6">
+
+                                    <h5 class="fw-bold mb-3">
+                                        Code
+                                    </h5>
+
+                                    <div class="code-box">
+                                        <code>&lt;table class="table table-striped"&gt;
+&lt;/table&gt;</code>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <h5 class="fw-bold mb-3">
+                                        Kết quả hiển thị
+                                    </h5>
+
+                                    <div class="preview-box">
+
+                                        <table class="table table-striped">
+
+                                            <thead>
+
+                                                <tr>
+                                                    <th>STT</th>
+                                                    <th>Họ tên</th>
+                                                    <th>Điểm</th>
+                                                </tr>
+
+                                            </thead>
+
+                                            <tbody>
+
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>Nguyễn Văn A</td>
+                                                    <td>9</td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td>2</td>
+                                                    <td>Trần Văn B</td>
+                                                    <td>8</td>
+                                                </tr>
+
+                                            </tbody>
+
+                                        </table>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- KẾT -->
+                <section>
+
+                    <div class="card border-0 bg-primary text-white rounded-4 shadow">
+
+                        <div class="card-body p-5 text-center">
+
+                            <h2 class="fw-bold mb-3">
+                                Hoàn thành phần cơ bản Bootstrap 5 🎉
+                            </h2>
+
+                            <p class="lead mb-4">
+                                Sau khi học xong, bạn nên tiếp tục luyện:
+                                Navbar, Modal, Carousel, Flexbox và Responsive Layout.
+                            </p>
+
+                            <button class="btn btn-light btn-lg">
+                                Tiếp tục học nâng cao
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

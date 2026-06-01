@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-do List</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css"
+        integrity="sha384-r4NyP46KrjDleawBgD5tp8Y7UzmLA05oM1iAEQ17CSuDqnUK2+k9luXQOfXJCJ4I" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <form>
+                    <input type="hidden" id="id" name="id">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title:</label>
+                        <input type="text" name="title" id="title" class="form-control" autofocus />
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description:</label>
+                        <input type="text" name="description" id="description" class="form-control" />
+                    </div>
+                    <div id="complete-input" class="form-check mb-3" style="display: none;">
+                        <input class="form-check-input" type="checkbox" id="isCompleted" name="isCompleted">
+                        <label class="form-check-label">Completed</label>
+                    </div>
+                    <button id="btn-save" class="btn btn-primary">
+                        <i class="fa fa-save" aria-hidden="true"></i> Save
+                    </button>
+                    <button class="btn btn-outline-danger" type="reset">
+                        <i class="fa fa-times" aria-hidden="true"></i> Reset
+                    </button>
+                </form>
+            </div>
+            <div class="col-md-9">
+                <table class="table table-light">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Completed</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="todo-list">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js"
+        integrity="sha384-oesi62hOLfzrys4LxRF63OJCXdXDipiYWBnvTl9Y9/TRlw5xlKIEHpNyvvDShgf/"
+        crossorigin="anonymous"></script>
+    <script>
+        const url = 'http://localhost:3000/todos';
+        const todoList = document.getElementById('todo-list');
+        const btnSave = document.getElementById('btn-save');
+        let todos = [];
+
+        const fetchTodos = () => {
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    todos = data;
+                    renderTodos();
+                });
+        };
+
+        const renderTodos = () => {
+            todoList.innerHTML = todos.map(t =>
+                `<tr data-id="${t.id}">
+                    <td>${t.id}</td>
+                    <td>${t.title}</td>
+                    <td>${t.description}</td>
+                    <td>${t.isCompleted ? '<i class="fa fa-check text-success"' : ''}</td>
+                    <td>
+                        <button class="btn btn-warning btn-sm btn-edit">
+                            <i class="fa fa-pencil" aria-hidden="true"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm btn-delete">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                        </button>
+                    </td>
+                </tr>`
+            ).join('');
+        };
+
+        btnSave.addEventListener('click', (e) => {
+            e.preventDefault();
+            let form = document.forms[0];
+            let todo = {
+                id: form['id'].value,
+                title: form['title'].value,
+                description: form['description'].value,
+                isCompleted: form['isCompleted'].checked
+            };
+
+            // Add todo
+            if (todo.id === '') {
+                fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(todo)
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        todos.push(data);
+                        renderTodos();
+                    });
+            }
+            // Edit todo
+            else {
+                fetch(`${url}/${todo.id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(todo)
+                })
+                    .then(res => res.json())
+                    .then(newTodo => {
+                        todos = todos.map(t => t.id == newTodo.id ? newTodo : t);
+                        renderTodos();
+                    });
+            }
+
+            form.reset();
+            form['id'].value = '';
+            form['title'].focus();
+            document.getElementById('complete-input').style.display = 'none';
+        });
+
+        todoList.addEventListener('click', (e) => {
+            // If user click on Edit button in the row
+            if (e.target.closest('button')?.classList.contains('btn-edit')) {
+                let id = e.target.closest('tr').dataset.id;
+                let todo = todos.find(t => t.id == id);
+                const form = document.forms[0];
+                form['id'].value = todo.id;
+                form['title'].value = todo.title;
+                form['description'].value = todo.description;
+                form['isCompleted'].checked = todo.isCompleted;
+                form['title'].focus();
+                document.getElementById('complete-input').style.display = 'block';
+            }
+
+            // If user click on Delete button in the row
+            if (e.target.closest('button')?.classList.contains('btn-delete')) {
+                let id = e.target.closest('tr').dataset.id;
+                fetch(`${url}/${id}`, {
+                    method: 'DELETE'
+                })
+                    .then(res => {
+                        todos = todos.filter(t => t.id != id);
+                        renderTodos();
+                    });
+            }
+        });
+
+        fetchTodos();
+
+        // GET:     /todos              (Get all records)
+        // GET:     /todos/1            (Get 1 record)
+        // POST:    /todos + data       (Create new record)
+        // PUT:     /todos/1 + data     (Update existing record)
+        // DELETE:  /todos/1            (Delete existing record)
+    </script>
+</body>
+
+</html>

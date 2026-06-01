@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #eef2f7;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .cv-container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid #179135;
+        }
+
+        .header h1 {
+            font-size: 40px;
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        .header p,
+        .header address {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        section {
+            margin-bottom: 25px;
+            margin-top: 25px;
+        }
+
+        h2 {
+            color: #0f5830;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        .job,
+        .school {
+            margin-bottom: 25px;
+        }
+
+        .job h3,
+        .school h3 {
+            font-size: 18px;
+            color: #111827;
+            margin-bottom: 25px;
+        }
+
+        .job p,
+        .school p {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        .education-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            border-radius: 12px;
+            padding-bottom: 20px;
+        }
+
+        .education-table thead {
+            background: #035f48;
+            color: white;
+        }
+
+        .education-table th,
+        .education-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .education-table tbody tr:hover {
+            background: #f8fafc;
+            transition: 0.3s;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #000000;
+            font-weight: 500;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #6b7280;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cv-container">
+
+        <div class="header">
+            <h1>Chinh Cong</h1>
+            <p>Email: chinhcong5@gmail.com | Phone: 0344861025 | LinkedIn: linkedin.com/in/chinhcong</p>
+            <address>Ho Chi Minh City, Vietnam</address>
+        </div>
+
+        <div class="section">
+            <h2>Career Objective</h2>
+            <p>Highly motivated <span class="highlight">Software Engineer</span> with over 6 years of experience in
+                full-stack web development, user-centered product design, and agile delivery. I aim to leverage strong
+                problem-solving skills, teamwork, and technical leadership to build scalable applications, improve user
+                experience, and drive business impact.</p>
+        </div>
+
+        <section class="experience">
+            <h2>Experience</h2>
+
+            <div class="job">
+                <h3>Senior Software Engineer at ABC Company</h3>
+                <p>June 2020 - Present</p>
+
+                <ul>
+                    <li>Lead development of a customer-facing web portal using <span class="highlight">React</span>,
+                        <span class="highlight">TypeScript</span>, and REST APIs.</li>
+                    <li>Implemented performance optimizations that reduced page load time by 40% and increased
+                        accessibility scores.</li>
+                    <li>Mentored junior developers, conducted code reviews, and improved team collaboration through
+                        Agile ceremonies.</li>
+                    <li>Coordinated with product and QA teams to deliver new features on schedule and improve release
+                        quality.</li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <h3>Frontend Developer at XYZ Solutions</h3>
+                <p>January 2017 - May 2020</p>
+
+                <ul>
+                    <li>Built responsive UI components for enterprise applications using <span
+                            class="highlight">HTML5</span>, <span class="highlight">CSS3</span>, and <span
+                            class="highlight">Vue.js</span>.</li>
+                    <li>Designed reusable patterns for forms, dashboards, and data visualizations, improving development
+                        speed by 30%.</li>
+                    <li>Collaborated with backend engineers to integrate APIs and ensure consistent data flow.</li>
+                    <li>Delivered several client projects with high user satisfaction and low post-launch bug rates.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="section">
+            <h2>Education</h2>
+
+            <table class="education-table">
+                <thead>
+                    <tr>
+                        <th>School name</th>
+                        <th>Year</th>
+                        <th>Major</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>University of Information Technology</td>
+                        <td>2013 - 2017</td>
+                        <td>Computer Science</td>
+                    </tr>
+                    <tr>
+                        <td>University of Sciences</td>
+                        <td>2009 - 2013</td>
+                        <td>Information Technology</td>
+                    </tr>
+                    <tr>
+                        <td>Ly Tu Trong High School</td>
+                        <td>2006 - 2009</td>
+                        <td>High School Education</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="margin-top: 20px; color: #475569; line-height: 1.7;">Relevant coursework: Data Structures &
+                Algorithms, Web Development, Database Systems, Software Engineering, Human-Computer Interaction.</p>
+        </div>
+
+        <section class="skills">
+            <h2>Skills</h2>
+
+            <ul>
+                <li><span class="highlight">Frontend:</span> React, Vue, HTML, CSS, JavaScript, TypeScript</li>
+                <li><span class="highlight">Backend:</span> Node.js, Express, REST API design</li>
+                <li><span class="highlight">Tools:</span> Git, GitHub, Jira, VS Code, Chrome DevTools</li>
+                <li><span class="highlight">Soft skills:</span> Communication, teamwork, problem-solving, time
+                    management</li>
+            </ul>
+        </section>
+
+        <div class="section">
+            <h2>Projects</h2>
+            <ul>
+                <li><strong>Smart Booking Portal:</strong> Developed a responsive booking system for customers with
+                    real-time availability checking, calendar integration, and automated email notifications.</li>
+                <li><strong>Inventory Management Dashboard:</strong> Created an analytics dashboard with charts and
+                    filters to track inventory trends, reduce stock errors, and improve reporting accuracy.</li>
+                <li><strong>Personal Portfolio Website:</strong> Built a polished personal site showcasing skills,
+                    experience, and selected work using modern responsive design techniques.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Certifications & Languages</h2>
+            <ul>
+                <li>Certified Front-End Developer (Online Academy)</li>
+                <li>English: Professional working proficiency</li>
+                <li>Vietnamese: Native</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Chinh Cong</p>
+        </div>
+
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Từ Điển Tra Cứu Chi Tiết Bootstrap 5</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            position: relative;
+            background-color: #f4f6f9;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 1rem;
+            height: calc(100vh - 2rem);
+            overflow-y: auto;
+        }
+
+        .cheat-sheet-section {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .class-table {
+            font-size: 0.9rem;
+        }
+
+        .class-table th {
+            background-color: #e9ecef;
+        }
+
+        .class-name {
+            color: #d63384;
+            font-family: monospace;
+            font-weight: bold;
+        }
+
+        .demo-box {
+            border: 2px dashed #adb5bd;
+            padding: 1.5rem;
+            border-radius: 5px;
+            background: #f8f9fa;
+            margin-top: 1rem;
+        }
+
+        h2 {
+            border-left: 5px solid #0d6efd;
+            padding-left: 15px;
+            margin-bottom: 1.5rem;
+            color: #0d6efd;
+        }
+    </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#nav-menu" tabindex="0">
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+
+            <!-- MENU TRÁI -->
+            <div class="col-xl-2 col-lg-3 d-none d-lg-block">
+                <nav id="nav-menu" class="list-group sidebar fw-semibold shadow-sm">
+                    <a class="list-group-item list-group-item-action" href="#grid">1. Layout & Grid</a>
+                    <a class="list-group-item list-group-item-action" href="#text-color">2. Chữ & Màu Sắc</a>
+                    <a class="list-group-item list-group-item-action" href="#table-img">3. Bảng & Hình Ảnh</a>
+                    <a class="list-group-item list-group-item-action" href="#button-badge">4. Nút & Nhãn (Badges)</a>
+                    <a class="list-group-item list-group-item-action" href="#alerts">5. Cảnh báo & Jumbotron</a>
+                    <a class="list-group-item list-group-item-action" href="#cards">6. Thẻ nội dung (Cards)</a>
+                    <a class="list-group-item list-group-item-action" href="#forms">7. Biểu mẫu (Forms)</a>
+                    <a class="list-group-item list-group-item-action" href="#nav-dropdown">8. Navbar & Dropdown</a>
+                    <a class="list-group-item list-group-item-action" href="#utils">9. Tiện ích (Margin, Padding)</a>
+                </nav>
+            </div>
+
+            <!-- NỘI DUNG CHÍNH -->
+            <div class="col-xl-10 col-lg-9">
+
+                <div class="bg-primary text-white p-4 rounded-3 mb-4 shadow">
+                    <h1 class="display-6 fw-bold">Tài liệu đối chiếu làm bài tập Bootstrap 5</h1>
+                    <p>Xem cột <strong>"Class (Câu lệnh)"</strong> để biết cần gõ từ khóa nào, và xem cột <strong>"Mô
+                            tả"</strong> để hiểu chức năng.</p>
+                </div>
+
+                <!-- 1. GRID SYSTEM -->
+                <section id="grid" class="cheat-sheet-section">
+                    <h2>1. Containers & Grid System (Hệ thống lưới)</h2>
+                    <table class="table table-bordered class-table">
+                        <thead>
+                            <tr>
+                                <th width="30%">Class (Câu lệnh)</th>
+                                <th>Mô tả chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="class-name">.container</span></td>
+                                <td>Khung chứa cố định, căn giữa, có lề 2 bên. Kích thước thay đổi theo màn hình.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.container-fluid</span></td>
+                                <td>Khung chứa tràn viền, luôn chiếm 100% chiều rộng màn hình.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.row</span></td>
+                                <td>Tạo một hàng ngang (Bắt buộc dùng để bọc các cột .col).</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.col</span></td>
+                                <td>Tạo cột tự động chia đều khoảng trống trong 1 .row.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.col-*</span> (VD: .col-6)</td>
+                                <td>Cột chiếm số phần cụ thể trên tổng 12 phần (từ 1 đến 12).</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.col-md-6</span></td>
+                                <td>Điểm ngắt: Chỉ chiếm 6 phần khi màn hình từ size MD (Tablet) trở lên. (Các size: sm,
+                                    md, lg, xl, xxl).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="demo-box text-center text-white fw-bold">
+                        <div class="row">
+                            <div class="col-12 col-md-8 bg-primary p-2 border">.col-12 .col-md-8</div>
+                            <div class="col-12 col-md-4 bg-success p-2 border">.col-12 .col-md-4</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. TYPOGRAPHY & COLORS -->
+                <section id="text-color" class="cheat-sheet-section">
+                    <h2>2. Văn bản (Typography) & Màu sắc (Colors)</h2>
+                    <table class="table table-bordered class-table">
+                        <thead>
+                            <tr>
+                                <th width="30%">Class (Câu lệnh)</th>
+                                <th>Mô tả chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="class-name">.h1</span> đến <span class="class-name">.h6</span></td>
+                                <td>Định dạng chữ to nhỏ như thẻ tiêu đề nhưng không làm đổi cấu trúc SEO.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.display-1</span> đến <span
+                                        class="class-name">.display-6</span></td>
+                                <td>Tiêu đề kích thước cực lớn, nét chữ thanh mảnh hơn .h1.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.text-center</span>, <span
+                                        class="class-name">.text-end</span></td>
+                                <td>Căn chữ ra giữa, hoặc sang phải (end). Căn trái là .text-start.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.fw-bold</span>, <span
+                                        class="class-name">.fst-italic</span></td>
+                                <td>Chữ in đậm (Font Weight Bold), Chữ in nghiêng (Font Style Italic).</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.text-primary</span>, <span
+                                        class="class-name">.text-danger</span>...</td>
+                                <td>Đổi màu chữ: primary (xanh dương), success (xanh lá), danger (đỏ), warning (vàng),
+                                    info (xanh nhạt), light (trắng), dark (đen).</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.bg-primary</span>, <span
+                                        class="class-name">.bg-danger</span>...</td>
+                                <td>Đổi màu NỀN. Tên màu tương tự như màu chữ.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="demo-box">
+                        <p class="display-6 text-primary fw-bold text-center bg-light p-2">.display-6 .text-primary
+                            .text-center</p>
+                    </div>
+                </section>
+
+                <!-- 3. TABLES & IMAGES -->
+                <section id="table-img" class="cheat-sheet-section">
+                    <h2>3. Bảng dữ liệu (Tables) & Hình ảnh (Images)</h2>
+                    <table class="table table-bordered class-table">
+                        <thead>
+                            <tr>
+                                <th width="30%">Class (Câu lệnh)</th>
+                                <th>Mô tả chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="class-name">.table</span></td>
+                                <td>Lớp bắt buộc đặt vào thẻ <code>&lt;table&gt;</code> để khởi tạo bảng Bootstrap.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.table-striped</span></td>
+                                <td>Tạo bảng kẻ sọc (màu nền xen kẽ giữa các hàng).</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.table-hover</span></td>
+                                <td>Hàng trong bảng tự đổi màu khi đưa chuột (hover) vào.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.table-bordered</span></td>
+                                <td>Bảng có viền bao quanh tất cả các ô.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.img-fluid</span></td>
+                                <td>Giúp hình ảnh tự động co giãn theo kích thước khung chứa (Responsive).</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.rounded</span>, <span
+                                        class="class-name">.rounded-circle</span></td>
+                                <td>Bo góc hình ảnh, hoặc cắt hình ảnh thành hình tròn.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="demo-box row align-items-center">
+                        <div class="col-8">
+                            <table class="table table-striped table-hover table-bordered mb-0">
+                                <tr class="table-dark">
+                                    <th>Class</th>
+                                    <th>Kết quả</th>
+                                </tr>
+                                <tr>
+                                    <td>.table-striped</td>
+                                    <td>Hàng kẻ sọc</td>
+                                </tr>
+                                <tr>
+                                    <td>.table-hover</td>
+                                    <td>Hover chuột vào đây</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-4 text-center">
+                            <img src="https://picsum.photos/100" class="img-fluid rounded-circle shadow" alt="Circle">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. BUTTONS & BADGES -->
+                <section id="button-badge" class="cheat-sheet-section">
+                    <h2>4. Nút bấm (Buttons) & Nhãn (Badges)</h2>
+                    <table class="table table-bordered class-table">
+                        <thead>
+                            <tr>
+                                <th width="30%">Class (Câu lệnh)</th>
+                                <th>Mô tả chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="class-name">.btn</span></td>
+                                <td>Class cơ sở bắt buộc để tạo nút.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.btn-primary</span> (Các màu khác tương tự)</td>
+                                <td>Tạo nút có màu nền đặc (Xanh dương).</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.btn-outline-primary</span></td>
+                                <td>Tạo nút chỉ có VIỀN màu xanh, nền trong suốt, rê chuột vào mới nổi màu.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.btn-sm</span>, <span class="class-name">.btn-lg</span>
+                                </td>
+                                <td>Điều chỉnh kích thước nút: sm (nhỏ), lg (lớn).</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.badge</span></td>
+                                <td>Tạo nhãn nhỏ. Phải đi kèm màu nền, VD: <code>class="badge bg-danger"</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.rounded-pill</span></td>
+                                <td>Bo tròn 2 đầu của nút hoặc badge thành dạng viên thuốc.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="demo-box d-flex gap-3 align-items-center">
+                        <button class="btn btn-primary">.btn .btn-primary</button>
+                        <button class="btn btn-outline-danger btn-lg rounded-pill">.btn-outline-danger .btn-lg
+                            .rounded-pill</button>
+                        <span class="badge bg-success">.badge .bg-success</span>
+                    </div>
+                </section>
+
+                <!-- 5. ALERTS -->
+                <section id="alerts" class="cheat-sheet-section">
+                    <h2>5. Cảnh báo (Alerts)</h2>
+                    <table class="table table-bordered class-table">
+                        <thead>
+                            <tr>
+                                <th width="30%">Class (Câu lệnh)</th>
+                                <th>Mô tả chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="class-name">.alert</span></td>
+                                <td>Tạo hộp thông báo cơ bản.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.alert-success</span>, <span
+                                        class="class-name">.alert-danger</span>...</td>
+                                <td>Quy định màu cho hộp cảnh báo (Thành công, Lỗi...).</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.alert-dismissible</span></td>
+                                <td>Thêm thuộc tính này vào .alert để có thể nhấn dấu X tắt cảnh báo.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.btn-close</span></td>
+                                <td>Gắn vào thẻ <code>&lt;button&gt;</code> bên trong Alert, kết hợp
+                                    <code>data-bs-dismiss="alert"</code> để tạo dấu X tắt.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="demo-box">
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <strong>Cảnh báo!</strong> Cấu trúc có cả <code>.alert-dismissible</code> và nút
+                            <code>.btn-close</code>.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. CARDS -->
+                <section id="cards" class="cheat-sheet-section">
+                    <h2>6. Thẻ nội dung (Cards)</h2>
+                    <table class="table table-bordered class-table">
+                        <thead>
+                            <tr>
+                                <th width="30%">Class (Câu lệnh)</th>
+                                <th>Mô tả chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="class-name">.card</span></td>
+                                <td>Khung viền chính bọc toàn bộ thẻ.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.card-header</span>, <span
+                                        class="class-name">.card-footer</span></td>
+                                <td>Phần đầu và phần chân của Card (có nền màu xám nhạt chia cách).</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.card-body</span></td>
+                                <td>Phần chứa nội dung chính giữa. Tự động thêm padding.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.card-title</span>, <span
+                                        class="class-name">.card-text</span></td>
+                                <td>Định dạng cho thẻ H (tiêu đề) và thẻ P (văn bản) bên trong card-body.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.card-img-top</span></td>
+                                <td>Đính kèm vào thẻ <code>&lt;img&gt;</code> để ảnh nằm khớp ở mép trên cùng của Card.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="demo-box" style="max-width: 300px;">
+                        <div class="card shadow">
+                            <div class="card-header bg-dark text-white">.card-header</div>
+                            <img src="https://picsum.photos/300/150" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">.card-title</h5>
+                                <p class="card-text">.card-text nằm trong .card-body</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. FORMS (QUAN TRỌNG CHO BÀI TẬP) -->
+                <section id="forms" class="cheat-sheet-section">
+                    <h2>7. Biểu mẫu (Forms) - Rất hay gặp trong bài tập</h2>
+                    <table class="table table-bordered class-table">
+                        <thead>
+                            <tr>
+                                <th width="30%">Class (Câu lệnh)</th>
+                                <th>Mô tả chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="class-name">.form-label</span></td>
+                                <td>Đặt vào thẻ <code>&lt;label&gt;</code> để canh chỉnh lề cho chữ nhãn.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.form-control</span></td>
+                                <td>BẮT BUỘC cho các ô <code>&lt;input type="text/email/password"&gt;</code> và
+                                    <code>&lt;textarea&gt;</code>. Giúp ô chiếm 100% chiều rộng và bo góc đẹp.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.form-select</span></td>
+                                <td>BẮT BUỘC đặt vào thẻ <code>&lt;select&gt;</code> để tạo menu thả xuống chuẩn
+                                    Bootstrap.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.form-check</span></td>
+                                <td>Bọc ngoài một cặp Checkbox hoặc Radio để căn chỉnh.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.form-check-input</span></td>
+                                <td>Gắn vào thẻ input của checkbox/radio.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.form-check-label</span></td>
+                                <td>Gắn vào thẻ label của checkbox/radio.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.form-floating</span></td>
+                                <td>Bọc ngoài input. Đặt thẻ <code>&lt;input&gt;</code> TRƯỚC thẻ
+                                    <code>&lt;label&gt;</code> để tạo hiệu ứng chữ nhãn tự động bay lên khi gõ (Floating
+                                    Label).
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.input-group</span>, <span
+                                        class="class-name">.input-group-text</span></td>
+                                <td>Tạo ô nhập liệu kèm biểu tượng (@, $) dính liền bên trái/phải ô input.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="demo-box">
+                        <form>
+                            <!-- Form Control cơ bản -->
+                            <div class="mb-3">
+                                <label class="form-label">Email (.form-label)</label>
+                                <input type="email" class="form-control" placeholder="Dùng .form-control">
+                            </div>
+                            <!-- Floating Label -->
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="float1" placeholder="a">
+                                <label for="float1">Hiệu ứng Floating Label (Bọc bằng .form-floating)</label>
+                            </div>
+                            <!-- Select & Input Group -->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <select class="form-select">
+                                        <option>Dùng .form-select</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-text">VNĐ</span>
+                                        <input type="text" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- 8. NAVBAR & DROPDOWN -->
+                <section id="nav-dropdown" class="cheat-sheet-section">
+                    <h2>8. Thanh điều hướng (Navbar) & Dropdown</h2>
+                    <table class="table table-bordered class-table">
+                        <thead>
+                            <tr>
+                                <th width="30%">Class / Thuộc tính</th>
+                                <th>Mô tả chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="class-name">.navbar</span> <span
+                                        class="class-name">.navbar-expand-lg</span></td>
+                                <td>Khởi tạo thanh điều hướng. expand-lg giúp nó xổ ra thành hàng ngang trên PC, thu gọn
+                                    trên ĐT.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.navbar-brand</span></td>
+                                <td>Lớp dành cho Logo trang web trên Navbar.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.nav-item</span>, <span class="class-name">.nav-link</span>
+                                </td>
+                                <td>Bọc từng mục menu (item) và thẻ a (link).</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">data-bs-toggle="dropdown"</span></td>
+                                <td>THUỘC TÍNH BẮT BUỘC thêm vào thẻ a/button để báo cho JS biết khi click thì mở menu
+                                    thả xuống (Dropdown).</td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">.dropdown-menu</span>, <span
+                                        class="class-name">.dropdown-item</span></td>
+                                <td>Danh sách menu ẩn bên trong dropdown.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- 9. UTILITIES -->
+                <section id="utils" class="cheat-sheet-section">
+                    <h2>9. Tiện ích khoảng cách (Margin & Padding)</h2>
+                    <p>Cú pháp: <strong>[Loại][Hướng]-[Cỡ]</strong> (VD: <code>mt-3</code>, <code>pb-5</code>,
+                        <code>px-2</code>).
+                    </p>
+                    <table class="table table-bordered class-table">
+                        <thead>
+                            <tr>
+                                <th width="30%">Ký tự</th>
+                                <th>Ý nghĩa & Quy tắc ghép</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="class-name">m</span> hoặc <span class="class-name">p</span></td>
+                                <td><strong>m</strong> = Margin (Lề ngoài), <strong>p</strong> = Padding (Lề trong).
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">t, b, s, e, x, y</span></td>
+                                <td><strong>t</strong> = top (trên), <strong>b</strong> = bottom (dưới),
+                                    <strong>s</strong> = start (trái), <strong>e</strong> = end
+                                    (phải).<br><strong>x</strong> = trái + phải, <strong>y</strong> = trên + dưới. Nếu
+                                    bỏ trống là áp dụng cả 4 hướng.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="class-name">0 đến 5</span> (và auto)</td>
+                                <td><strong>0</strong> = Loại bỏ lề (0px). <strong>1 đến 5</strong> = Kích thước tăng
+                                    dần. <strong>auto</strong> = tự động (VD: m-auto để căn giữa khối).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="demo-box bg-dark text-white">
+                        <div class="bg-primary m-3 p-4">
+                            Khối này dùng <code>m-3</code> (Margin 4 phía mức 3) và <code>p-4</code> (Padding 4 phía mức
+                            4).
+                        </div>
+                        <div class="bg-success mt-4 px-5">
+                            Khối này dùng <code>mt-4</code> (Margin Top mức 4) và <code>px-5</code> (Padding trái phải
+                            mức 5).
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

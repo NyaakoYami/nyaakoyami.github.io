@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Site</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css"
+        integrity="sha384-r4NyP46KrjDleawBgD5tp8Y7UzmLA05oM1iAEQ17CSuDqnUK2+k9luXQOfXJCJ4I" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 mb-2">
+                <form id="frm-student">
+                    <div class="mb-3">
+                        <label for="id" class="form-label">ID:</label>
+                        <input type="text" id="id" class="form-control" autofocus />
+                    </div>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name:</label>
+                        <input type="text" id="name" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="gpa" class="form-label">GPA:</label>
+                        <input type="text" id="gpa" class="form-control" />
+                    </div>
+                    <button id="btn-add" class="btn btn-success">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Add
+                    </button>
+                    <button type="reset" class="btn btn-outline-danger">
+                        <i class="fa fa-times" aria-hidden="true"></i> Reset
+                    </button>
+                </form>
+            </div>
+            <div class="col-md-9">
+                <h3>Student List</h3>
+                <table class="table table-light">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>GPA</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentList">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js"
+        integrity="sha384-oesi62hOLfzrys4LxRF63OJCXdXDipiYWBnvTl9Y9/TRlw5xlKIEHpNyvvDShgf/"
+        crossorigin="anonymous"></script>
+    <script>
+        let students = [
+            { id: 1, name: 'Andy', gpa: 7.3 },
+            { id: 2, name: 'Brian', gpa: 3.8 },
+            { id: 3, name: 'Chris', gpa: 9.5 },
+            { id: 4, name: 'David', gpa: 4.1 }
+        ];
+
+        function displayStudents() {
+            document.getElementById('studentList').innerHTML = '';
+            for (i = 0; i < students.length; i++) {
+                document.getElementById('studentList').innerHTML += `
+                    <tr>
+                        <td>${students[i].id}</td>
+                        <td>${students[i].name}</td>
+                        <td>${students[i].gpa}</td>
+                    </tr>`;
+            }
+        }
+
+        displayStudents();
+
+        function addStudent(e) {
+            e.preventDefault();
+            let newStudent = {
+                id: document.getElementById('id').value,
+                name: document.getElementById('name').value,
+                gpa: document.getElementById('gpa').value,
+            };
+            students.push(newStudent);
+            document.getElementById('frm-student').reset();
+            document.getElementById('id').focus();
+            displayStudents();
+        }
+
+        document.getElementById('btn-add').addEventListener('click', addStudent);
+    </script>
+</body>
+
+</html>
