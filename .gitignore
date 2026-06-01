@@ -51,5 +51,8 @@ Icon?
 # Optional npm cache directory
 .npm
 
+# Large installer files
+VSCodeUserSetup-x64-1.121.0.exe
+
 # Todo app data
 todo.json
